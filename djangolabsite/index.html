@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Django Lab Report</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <h1>Django Laboratoriya İşinin Saytı</h1>
+</header>
+
+<nav>
+    <a href="#giris">Giriş</a>
+    <a href="#qurasdirma">Quraşdırma</a>
+    <a href="#mvt">MVT Arxitekturası</a>
+    <a href="#statik">Statik Səhifə</a>
+    <a href="#netice">Nəticə</a>
+</nav>
+
+<main>
+    <h1>Python Django Framework-nun Quraşdırılması və Sadə Statik Veb Səhifənin Hazırlanması</h1>
+
+    <div class="section" id="giris">
+        <h2>1. Giriş</h2>
+        <p>Django — Python proqramlaşdırma dili üçün hazırlanmış güclü və təhlükəsiz veb framework-dur. O, "batteries-included" prinsipi ilə çalışır...</p>
+    </div>
+
+    <div class="section" id="qurasdirma">
+        <h2>2. Quraşdırma</h2>
+        <h3>Python və Django-nun quraşdırılması</h3>
+        <p><strong>1. Python-un quraşdırılması:</strong></p>
+        <ul>
+            <li>Rəsmi saytdan endirin: python.org</li>
+            <li>Quraşdırarkən "Add to PATH" seçin.</li>
+        </ul>
+
+        <p><strong>2. Django-nun quraşdırılması:</strong></p>
+        <pre><code>pip install django</code></pre>
+
+        <h3>İlk Django layihəsinin və tətbiqin yaradılması</h3>
+        <pre><code>django-admin startproject myproject
+cd myproject
+python manage.py startapp myapp</code></pre>
+    </div>
+
+    <div class="section" id="mvt">
+        <h2>3. Django-nun arxitekturası: MVT</h2>
+        <p>Django <strong>MVT</strong> arxitekturasından istifadə edir...</p>
+    </div>
+
+    <div class="section" id="statik">
+        <h2>4. Sadə Statik Veb Səhifənin Hazırlanması</h2>
+
+        <h3>HTML şablonunun yaradılması</h3>
+        <pre><code>&lt;!-- myapp/templates/home.html --&gt;
+&lt;!DOCTYPE html&gt;
+...
+&lt;/html&gt;</code></pre>
+
+        <h3>View-un yaradılması</h3>
+        <pre><code># myapp/views.py
+from django.shortcuts import render
+
+def home(request):
+    return render(request, 'home.html')</code></pre>
+
+        <h3>URL konfiqurasiyası</h3>
+        <pre><code># myproject/urls.py
+from django.contrib import admin
+from django.urls import path
+from myapp import views
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', views.home, name='home'),
+]</code></pre>
+    </div>
+
+    <div class="section" id="netice">
+        <h2>5. Nəticə</h2>
+        <p>Bu laboratoriya işində...</p>
+    </div>
+
+    <div class="section">
+        <h2>6. Qiymətləndirmə</h2>
+        <ul>
+            <li>Hazırladığınız layihənin təqdimatı aparılacaq.</li>
+            <li>Django-nun əsas komponentləri üzrə biliklər qiymətləndiriləcək.</li>
+        </ul>
+    </div>
+
+</main>
+</body>
+</html>
